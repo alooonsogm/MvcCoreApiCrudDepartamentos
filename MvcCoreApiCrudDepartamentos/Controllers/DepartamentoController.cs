@@ -1,0 +1,64 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using MvcCoreApiCrudDepartamentos.Models;
+using MvcCoreApiCrudDepartamentos.Services;
+
+namespace MvcCoreApiCrudDepartamentos.Controllers
+{
+    public class DepartamentoController : Controller
+    {
+        private ServiceDepartamento service;
+
+        public DepartamentoController(ServiceDepartamento service)
+        {
+            this.service = service;
+        }
+
+        public IActionResult Cliente()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            List<Departamento> departamentos = await this.service.GetDepartamentosAsync();
+            return View(departamentos);
+        }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            Departamento departamento = await this.service.FindDepartamentoAsync(id);
+            return View(departamento);
+        }
+
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(Departamento dept)
+        {
+            await this.service.CreateDepartamentoAsync(dept.IdDepartamento, dept.Nombre, dept.Localidad);
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Update(int id)
+        {
+            Departamento departamento = await this.service.FindDepartamentoAsync(id);
+            return View(departamento);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Update(Departamento dept)
+        {
+            await this.service.UpdateDepartamentoAsync(dept.IdDepartamento, dept.Nombre, dept.Localidad);
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            await this.service.DeleteDepartamentoAsync(id);
+            return RedirectToAction("Index");
+        }
+    }
+}

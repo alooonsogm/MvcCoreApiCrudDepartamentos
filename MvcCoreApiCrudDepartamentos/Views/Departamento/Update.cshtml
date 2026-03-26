@@ -1,0 +1,14 @@
+﻿@model Departamento
+
+<h1>Update Departamento</h1>
+<form method="post">
+    <label>Id Departamento: </label>
+    <input type="hidden" name="IdDepartamento" value="@Model.IdDepartamento" class="form-control" />
+    <label>Nombre: </label>
+    <input type="text" name="Nombre" value="@Model.Nombre" class="form-control" />
+    <label>Localidad: </label>
+    <input type="text" name="Localidad" value="@Model.Localidad" class="form-control" />
+    <button class="btn btn-dark">
+        Update
+    </button>
+</form>
